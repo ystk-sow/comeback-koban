@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ぐっさんYouTube再開1本目 撮影香盤表</title>
+<meta name="claude:search" content="ぐっさんのYouTube再開1本目を収録するための撮影香盤表。上のタブで前半・後半・当日の流れ・目線合わせ・準備・概要欄を切り替え、全11問のカメラ横から聞く言葉と撮れ高のOK基準をカードで見る。撮れた質問は四角を押して消し込み、チェックは開いている全員で共有される。収録タイマーで尺の押し・巻きも分かる。コールシート、進行表、ショットリスト。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@600;700&display=swap">
+<style>
+/* レイアウト: 上に貼り付くタブで1ページずつ切り替える。前半=藍、後半=えんじで見分ける。
+   質問は「四角・番号・題・印 → カメラ横から聞く言葉 → 補いの一言 → OK基準 → メモ」の同じ並び */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --ink:#1a2130; --sub:#55607a; --line:#d7dce6;
+  --zen:#1b4a94; --kou:#7a1e2c; --ask:#2c3447; --key:#b3261e; --on:#ffffff;
+  --zen-t:#e9eff9; --kou-t:#f7eaec;
+  --soft:#eef1f6; --done:#8a93a6; --good:#2e9d5b;
+  --block:var(--ink); --tint:var(--bg);
+  --display:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12151c; --surface:#1b2029; --ink:#e9edf5; --sub:#a4adc2; --line:#333a49;
+  --zen:#2f63b8; --kou:#9c3243; --ask:#4a5570; --key:#e0574d; --on:#ffffff;
+  --zen-t:#131a27; --kou-t:#22151a;
+  --soft:#232935; --done:#6f788c; --good:#4fbf7d; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#12151c; --surface:#1b2029; --ink:#e9edf5; --sub:#a4adc2; --line:#333a49;
+  --zen:#2f63b8; --kou:#9c3243; --ask:#4a5570; --key:#e0574d; --on:#ffffff;
+  --zen-t:#131a27; --kou-t:#22151a;
+  --soft:#232935; --done:#6f788c; --good:#4fbf7d; color-scheme:dark }
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--tint);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75}
+body[data-view="zenhan"]{--block:var(--zen);--tint:var(--zen-t)}
+body[data-view="kouhan"]{--block:var(--kou);--tint:var(--kou-t)}
+.zen{--block:var(--zen)} .kou{--block:var(--kou)}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,pre{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--zen);outline-offset:2px}
+[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+
+/* 上に貼り付くタブ */
+.bar{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:5px solid var(--block)}
+.bar-in{max-width:1080px;margin:0 auto;padding:8px 12px 6px;display:flex;flex-direction:column;gap:6px}
+.tabs{display:grid;gap:6px}
+.tabs.blocks{grid-template-columns:repeat(2,1fr)}
+.tabs.subs{grid-template-columns:repeat(5,1fr);gap:4px}
+.tab{text-decoration:none;text-align:center;border-radius:8px;font-weight:700;line-height:1.25;border:2px solid var(--line);background:var(--surface);min-width:0}
+.blocks .tab{padding:5px 2px 6px;font-size:clamp(14px,4vw,17px);display:flex;flex-direction:column;border-color:var(--block);color:var(--block)}
+.blocks .tab small{font-size:10px;letter-spacing:.1em;font-weight:700;opacity:.8}
+.blocks .tab[aria-current]{background:var(--block);color:var(--on)}
+.subs .tab{padding:4px 1px;font-size:clamp(11px,3.1vw,13px);font-weight:500;border-width:1px;color:var(--sub);white-space:nowrap}
+.subs .tab[aria-current]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:700}
+.status{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.timer{display:flex;align-items:center;gap:8px;min-width:0}
+.clock{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;display:flex;align-items:center;gap:6px}
+.clock::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--done)}
+.timer.run .clock::before{background:var(--key)}
+.tbtn{border:1px solid var(--ink);background:var(--surface);border-radius:6px;padding:2px 10px;font-size:13px;font-weight:700;cursor:pointer;line-height:1.6}
+.timer.run .tbtn.go{background:var(--ink);color:var(--bg)}
+.tbtn.zero{border-color:var(--line);color:var(--sub);font-weight:500}
+.pace{font-size:12.5px;font-weight:700;color:var(--sub);line-height:1.4}
+.pace.late{color:var(--key)} .pace.early{color:var(--good)}
+.sync{margin:0 0 0 auto;font-size:12px;line-height:1.4;font-weight:500;color:var(--sub)}
+.sync::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--good);margin-right:6px}
+.sync[data-state="wait"]::before,.sync[data-state="local"]::before{background:var(--done)}
+.sync[data-state="ro"]{background:var(--key);color:var(--on);font-weight:700;border-radius:4px;padding:3px 8px}
+.sync[data-state="ro"]::before{background:var(--on)}
+
+.wrap{max-width:1080px;margin:0 auto;padding:22px 16px 72px}
+.view{display:flex;flex-direction:column;gap:18px}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--sub);font-weight:500}
+h1{font-family:var(--display);font-size:clamp(22px,5.2vw,32px);line-height:1.4;font-weight:700;text-wrap:balance;margin-top:6px}
+.nb{display:inline-block}
+.lead{color:var(--sub);margin-top:12px;max-width:40em}
+.tablebox{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;max-width:640px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+thead th{font-size:12px;color:var(--sub);font-weight:500}
+.sum td{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.sum thead th:not(:first-child){text-align:right}
+.sum .total th,.sum .total td{font-weight:700;background:var(--soft)}
+.facts{display:flex;flex-direction:column;gap:10px;max-width:760px}
+.facts li{display:grid;grid-template-columns:7.5em 1fr;gap:12px;font-size:15px}
+.facts b{font-weight:700}
+.sec{font-family:var(--display);font-size:22px;font-weight:700;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-top:14px}
+.sec.first{margin-top:0}
+.secp{font-size:15px;max-width:44em}
+.secp.small{font-size:14px;color:var(--sub)}
+.decide{display:flex;flex-direction:column;gap:10px;max-width:760px}
+.decide li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;gap:2px}
+.decide li.warn{border-left:6px solid var(--key)}
+.decide b{font-size:16px}
+.decide span{font-size:14.5px;color:var(--sub)}
+.decide s{color:var(--done)}
+
+/* 前半・後半のページ */
+.block-head{border-radius:10px;padding:14px 18px 16px;color:var(--on);background:var(--block);display:grid;grid-template-columns:1fr auto;align-items:end;gap:2px 12px}
+.block-head .eyebrow{color:var(--on);opacity:.9;grid-column:1/-1}
+.block-head h2{font-family:var(--display);font-size:clamp(26px,7vw,36px);line-height:1.25;font-weight:700}
+.block-head .count{font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+.aim{font-size:16px;font-weight:500;max-width:44em}
+.flowbox{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.mini{font-size:12px;letter-spacing:.08em;color:var(--sub);font-weight:700;margin-bottom:4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px 8px}
+.flow a{font-size:14px;font-weight:500;text-decoration:none;border:1px solid var(--block);color:var(--block);background:var(--surface);border-radius:999px;padding:3px 12px;display:inline-flex;gap:6px;align-items:baseline}
+.flow a b{font-variant-numeric:tabular-nums}
+.flow a.is-done{border-color:var(--line);color:var(--done);text-decoration:line-through}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(430px,1fr));gap:14px;align-items:start}
+.shot{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--block);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0;scroll-margin-top:calc(var(--barh,130px) + 6px)}
+.shot.is-key{border-bottom:6px solid var(--key)}
+.shot-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.shot-head input{width:26px;height:26px;margin:0;accent-color:var(--block);flex:none}
+.badge{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--on);background:var(--block);border-radius:4px;padding:1px 8px;white-space:nowrap}
+.shot h4{font-size:18px;font-weight:700;line-height:1.4}
+.shot h4 small{font-size:13px;font-weight:500;color:var(--sub);margin-left:6px}
+.tags{display:inline-flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:700;border-radius:4px;padding:1px 8px;line-height:1.7;white-space:nowrap;border:1px solid transparent;font-variant-numeric:tabular-nums}
+.tag.len{border-color:var(--block);color:var(--block)}
+.tag.cum{border-color:var(--line);color:var(--sub)}
+.tag.key{background:var(--key);color:var(--on)}
+.tag.ng{border-color:var(--key);color:var(--key)}
+.qlabel{font-size:12px;letter-spacing:.08em;color:var(--block);font-weight:700;margin-bottom:-6px}
+.how{font-size:17px;font-weight:500;line-height:1.8}
+.ybox{background:var(--ask);color:var(--on);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;margin-top:2px}
+.ybox-h{font-size:15px;font-weight:700;line-height:1.4;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.ybox-h small{font-size:12px;font-weight:500;opacity:.9}
+.ybox p.q{font-size:15.5px;line-height:1.75}
+.askchk{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;background:var(--surface);color:var(--ink);border-radius:6px;padding:7px 12px;cursor:pointer}
+.askchk input{width:24px;height:24px;margin:0;accent-color:var(--ask);flex:none}
+.ybox:has(.askchk input:checked){opacity:.55}
+.goals{display:flex;flex-direction:column;gap:4px;font-size:14.5px;line-height:1.65}
+.goals li{padding-left:1.5em;position:relative}
+.goals li::before{content:"";position:absolute;left:.25em;top:.45em;width:.6em;height:.35em;border-left:2px solid var(--good);border-bottom:2px solid var(--good);transform:rotate(-45deg)}
+.goals b{font-weight:700}
+.meta{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:13px;color:var(--sub)}
+.meta div{display:flex;gap:6px;align-items:baseline}
+.meta dt{font-weight:700;white-space:nowrap}
+.meta a{color:var(--ink);font-weight:700;text-underline-offset:3px}
+.telop{display:inline-block;background:var(--ink);color:var(--bg);font-weight:700;border-radius:4px;padding:0 8px;margin:2px 4px 2px 0}
+.shot:has(.shot-head input:checked){border-color:var(--line);border-top-color:var(--done)}
+.shot:has(.shot-head input:checked) h4{text-decoration:line-through;color:var(--done)}
+.shot:has(.shot-head input:checked) .how,.shot:has(.shot-head input:checked) .goals{color:var(--done)}
+.shot:has(.shot-head input:checked) .ybox{opacity:.45}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;max-width:760px}
+.note.warn{border-left:6px solid var(--key)}
+.note h3{font-size:15px;font-weight:700;margin-bottom:6px}
+.note p{font-size:15px}
+.note li{font-size:15px;padding-left:1em;text-indent:-1em}
+.note li::before{content:"・"}
+.pageend{font-size:14px;color:var(--sub);text-align:center;border-top:1px solid var(--line);padding-top:12px}
+.pageend a{color:var(--ink);font-weight:700}
+
+/* 当日の流れ */
+.startbox{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:14px;font-weight:700}
+.startbox input{border:1px solid var(--ink);border-radius:8px;padding:6px 10px;background:var(--surface);font-weight:700}
+.startbox span{font-weight:500;color:var(--sub)}
+.sched{display:flex;flex-direction:column;gap:6px;max-width:820px}
+.srow{display:grid;grid-template-columns:8.6em 1fr;gap:12px;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:8px;padding:10px 12px}
+.srow.zen{border-left-color:var(--zen)} .srow.kou{border-left-color:var(--kou)}
+.srow.plain{background:transparent;border-style:dashed}
+.stime{font-weight:700;font-variant-numeric:tabular-nums;font-size:15px;line-height:1.4;display:flex;flex-direction:column}
+.smin{font-size:12px;font-weight:500;color:var(--sub)}
+.sbody{min-width:0;display:flex;flex-direction:column;gap:4px}
+.swhat{font-weight:700;font-size:16px;line-height:1.5;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.sdesc{font-size:14.5px;color:var(--sub)}
+.schip{font-size:12px;color:var(--on);background:var(--block);border-radius:4px;padding:0 7px;white-space:nowrap}
+
+/* チェックリスト（目線合わせ・準備） */
+.ibox{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--ink);border-radius:8px;padding:12px 16px;max-width:760px}
+.ibox h3{font-size:17px;font-weight:700;margin-bottom:4px}
+.ibox h3 small{font-size:13px;font-weight:500;color:var(--sub);margin-left:8px}
+.items li{display:grid;grid-template-columns:24px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);align-items:start}
+.items li:last-child{border-bottom:0}
+.items input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--ink)}
+.items label{display:flex;flex-direction:column;min-width:0;cursor:pointer}
+.items b{font-size:15.5px;font-weight:700}
+.items span{font-size:14px;color:var(--sub)}
+.items em{font-style:normal;font-size:12px;font-weight:700;color:var(--kou);margin-top:2px}
+.items li:has(input:checked) b{text-decoration:line-through;color:var(--done)}
+
+/* 概要欄 */
+.telops{display:flex;flex-direction:column;max-width:820px}
+.telops li{display:flex;flex-wrap:wrap;gap:8px 12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center;justify-content:space-between}
+.telops b{background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;border-radius:4px;padding:3px 12px;line-height:1.6}
+.cbtn{border:1px solid var(--ink);background:var(--surface);border-radius:6px;padding:4px 14px;font-size:13px;font-weight:700;cursor:pointer}
+.copybox{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--ink);border-radius:8px;padding:12px 16px;max-width:820px;display:flex;flex-direction:column;gap:10px}
+.copybox-h{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.copybox-h h3{font-size:17px;font-weight:700}
+.copybox pre{font-family:var(--body);font-size:15px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);border-radius:6px;padding:12px 14px}
+
+@media (max-width:480px){
+  .facts li{grid-template-columns:1fr;gap:0}
+  .block-head{grid-template-columns:1fr}
+  .sum th,.sum td{padding:8px 6px}
+  .shots{grid-template-columns:1fr}
+  .srow{grid-template-columns:1fr;gap:4px}
+  .stime{flex-direction:row;gap:10px;align-items:baseline}
+  .sync{font-size:11px}
+}
+</style>
+</head>
+<body data-view="top">
+<header class="bar"><div class="bar-in">
+<nav class="tabs blocks" aria-label="収録パートのページ"><a class="tab zen" href="#zenhan" data-tab="zenhan"><small>Q1–Q6</small>前半・中盤</a><a class="tab kou" href="#kouhan" data-tab="kouhan"><small>Q7–Q11</small>後半・終盤</a></nav>
+<nav class="tabs subs" aria-label="そのほかのページ"><a class="tab" href="#top" data-tab="top">全体</a><a class="tab" href="#kouban" data-tab="kouban">当日の流れ</a><a class="tab" href="#mesen" data-tab="mesen">目線合わせ</a><a class="tab" href="#items" data-tab="items">準備</a><a class="tab" href="#gaiyou" data-tab="gaiyou">概要欄</a></nav>
+<div class="status">
+  <div class="timer" id="timer"><span class="clock" id="clock">00:00</span><button type="button" class="tbtn go" id="tgo">収録スタート</button><button type="button" class="tbtn zero" id="tzero" hidden>0に戻す</button><span class="pace" id="pace"></span></div>
+  <p class="sync" id="sync" data-state="wait" role="status">チェックを読み込み中</p>
+</div>
+</div></header>
+<main class="wrap">
+
+<section class="view" data-view="top">
+<header>
+<p class="eyebrow">収録予定日 2026年12月17日／全体90分枠</p>
+<h1><span class="nb">ぐっさんYouTube</span><span class="nb">再開1本目</span><br>撮影香盤表</h1>
+<p class="lead">カメラ横から短く自然に質問を投げ、ぐっさん自身の言葉で話してもらう収録です。上のタブで、前半・後半のページに切り替わります。</p>
+</header>
+<div class="tablebox"><table class="sum">
+<thead><tr><th scope="col">収録</th><th scope="col">質問</th><th scope="col">目標の素材尺</th><th scope="col">当日の時間</th></tr></thead>
+<tbody><tr><th scope="row"><a href="#zenhan">前半・中盤（Q1〜Q6）</a></th><td>6</td><td>約18〜20分</td><td>0:22〜0:42</td></tr><tr><th scope="row"><a href="#kouhan">後半・終盤（Q7〜Q11）</a></th><td>5</td><td>約18〜20分</td><td>0:48〜1:10</td></tr><tr class="total"><th scope="row">合計</th><td>11</td><td>36〜40分</td><td>90分枠</td></tr></tbody></table></div>
+<ul class="facts">
+<li><b>目標の尺</b>収録素材は35〜40分。編集後の完成尺は16〜20分前後。</li>
+<li><b>ターゲット</b><span>① 約2年ぶりの復帰を待っていた既存ファン<br>② すでに事業をしていて、さらに売上・事業を伸ばしたい経営者・個人事業主・ソロプレナー（1人経営者）</span></li>
+<li><b>応募導線</b>概要欄・固定コメントの公式LINE。サービス名は出さず「立ち上げ初期メンバー募集」として案内する。LINE内の導線は、収録時の自然なトークに合わせて撮影後に設計。</li>
+<li><b>四角</b>撮れたら押して消し込めます。押した結果は、このページを開いている全員の画面に出ます。</li>
+<li><b>タイマー</b>上の「収録スタート」で素材尺を計ります。消し込んだ質問の目標尺と比べて、押しているか巻いているかを出します（タイマーはこの端末だけ）。</li>
+</ul>
+<h2 class="sec">企画・構成の3つの設計ポイント</h2>
+<ol class="decide">
+<li><b>比率は「本編の挑戦・有益知 75%：立ち上げ初期メンバー集め 25%」</b><span>「集客のための再開」に見えないよう、主軸を「なぜ今戻ってきたのか」「何に挑んでいるのか」に置く。最後も「今後のYouTubeで見せていく挑戦」で締めて応援熱をつくる。</span></li>
+<li><b>中盤で「プロの頭の中（本質ナレッジ）」を自然な対話で引き出す</b><span>急なセミナー講義にしない。現場の話の延長で「ぐっさんはどこを見て事業の詰まりを見抜くのか？」を深掘りし、初見の個人事業主や経営者にも「解像度が高すぎる、直接見てもらいたい」と感じてもらう。</span></li>
+<li><b>サービス名は伏せ、「求められて動き出した場の、立ち上げ初期メンバー募集」に統一</b><span>「大量のDMに応えたくて仲間と準備し、11月に試したら大好評だった → 正式ローンチ前に一緒に場を育てる初期メンバーを募る」という実話ベースで統一し、対話のトーンのまま公式LINEへ案内する。</span></li>
+</ol>
+<h2 class="sec">使わない言葉</h2>
+<ul class="decide">
+<li class="warn"><b>完成サービスを連想させる言葉は出さない</b><span><s>「NEXTパートナーズ」「モニター枠」</s><br>「立ち上げの初期メンバー」という言葉で統一する。</span></li>
+</ul>
+</section>
+
+<section class="view zen" data-view="zenhan" hidden>
+<div class="block-head"><p class="eyebrow">Q1–Q6／当日 0:22〜0:42</p><h2>前半・中盤</h2><p class="count" id="count-zenhan">収録済み 0 / 6</p></div>
+<p class="aim">再開報告から本質ナレッジの深掘りまで。目標の素材尺は約18〜20分（累積の目安 22:00）。</p>
+<div class="flowbox"><p class="mini">聞く順</p><nav class="flow" id="flow-zenhan" aria-label="前半の中の移動"></nav></div>
+<ul class="shots" id="shots-zenhan"></ul>
+<p class="pageend">ここまでが前半・中盤です。小休憩（6分）で前半の撮れ高と中盤ナレッジの具体度を確認し、<a href="#kouhan">後半へ</a>。</p>
+</section>
+
+<section class="view kou" data-view="kouhan" hidden>
+<div class="block-head"><p class="eyebrow">Q7–Q11／当日 0:48〜1:10</p><h2>後半・終盤</h2><p class="count" id="count-kouhan">収録済み 0 / 5</p></div>
+<p class="aim">立ち上げ背景から公式LINE案内、今後のYouTubeまで。目標の素材尺は約18〜20分（累積の目安 38:30）。Q7〜Q10はサービス名を出しません。</p>
+<div class="flowbox"><p class="mini">聞く順</p><nav class="flow" id="flow-kouhan" aria-label="後半の中の移動"></nav></div>
+<ul class="shots" id="shots-kouhan"></ul>
+<p class="pageend">ここまでが後半・終盤です。続けて<a href="#items">サムネ撮影</a>へ。</p>
+</section>
+
+<section class="view" data-view="kouban" hidden>
+<h2 class="sec first">当日の流れ（90分枠）</h2>
+<p class="secp">開始時刻を入れると、下の時刻が実際の時刻に変わります。空のままなら、開始からの経過時間で表示します。</p>
+<label class="startbox" for="startAt">開始時刻<input type="time" id="startAt"><span>（この端末だけに保存）</span></label>
+<ol class="sched">
+<li class="srow plain"><div class="stime"><span class="st" data-from="0" data-to="15"></span><span class="smin">15分</span></div><div class="sbody"><p class="swhat">セッティング・音出し</p><p class="sdesc">画角（正面バストアップ4K推奨＋任意で斜めサブカメ）・照明・ピンマイクを確認。</p><dl class="meta"><div><dt>確認</dt><dd><a href="#items">準備</a>の四角</dd></div></dl></div></li>
+<li class="srow plain"><div class="stime"><span class="st" data-from="15" data-to="22"></span><span class="smin">7分</span></div><div class="sbody"><p class="swhat">演者目線合わせ</p><p class="sdesc">「5つの事実＋公開ライン」をぐっさんと口頭で確認。</p><dl class="meta"><div><dt>確認</dt><dd><a href="#mesen">目線合わせ</a>の四角</dd></div></dl></div></li>
+<li class="srow zen"><div class="stime"><span class="st" data-from="22" data-to="42"></span><span class="smin">20分</span></div><div class="sbody"><p class="swhat"><span class="schip">前半・中盤</span>Q1〜Q6を収録</p><p class="sdesc">再開報告から本質ナレッジの深掘りまで。</p><dl class="meta"><div><dt>質問</dt><dd><a href="#q-1">1 再開報告</a>・<a href="#q-2">2 やりたいこと</a>・<a href="#q-3">3 卒業確認</a>・<a href="#q-4">4 今の現場</a>・<a href="#q-5">5 止まる原因</a>・<a href="#q-6">6 本質ナレッジ</a></dd></div><div><dt>目標の素材尺</dt><dd>約18〜20分</dd></div></dl></div></li>
+<li class="srow plain"><div class="stime"><span class="st" data-from="42" data-to="48"></span><span class="smin">6分</span></div><div class="sbody"><p class="swhat">小休憩・尺／音声確認</p><p class="sdesc">水分補給。前半の撮れ高と中盤ナレッジの具体度を確認。</p></div></li>
+<li class="srow kou"><div class="stime"><span class="st" data-from="48" data-to="70"></span><span class="smin">22分</span></div><div class="sbody"><p class="swhat"><span class="schip">後半・終盤</span>Q7〜Q11を収録</p><p class="sdesc">立ち上げ背景から公式LINE案内、今後のYouTubeまで。</p><dl class="meta"><div><dt>質問</dt><dd><a href="#q-7">7 立ち上げ背景</a>・<a href="#q-8">8 初期メンバー</a>・<a href="#q-9">9 対象と線引き</a>・<a href="#q-10">10 公式LINE案内</a>・<a href="#q-11">11 今後のYouTube</a></dd></div><div><dt>目標の素材尺</dt><dd>約18〜20分</dd></div></dl></div></li>
+<li class="srow plain"><div class="stime"><span class="st" data-from="70" data-to="80"></span><span class="smin">10分</span></div><div class="sbody"><p class="swhat">サムネ撮影</p><p class="sdesc">サムネ用スチール3種（①真剣な眼差し ②笑顔で語りかけ ③熱弁カット）。</p><dl class="meta"><div><dt>消し込み</dt><dd><a href="#items">準備</a>の四角</dd></div></dl></div></li>
+<li class="srow plain"><div class="stime"><span class="st" data-from="80" data-to="90"></span><span class="smin">10分</span></div><div class="sbody"><p class="swhat">予備・リテイク・撤収</p><p class="sdesc">言い淀みやLINE誘導部分で、念のため押さえたいカットを確認。データバックアップ。</p></div></li>
+</ol>
+</section>
+
+<section class="view" data-view="mesen" hidden>
+<h2 class="sec first">撮影直前の目線合わせ（7分）</h2>
+<aside class="note warn"><h3>ねらい</h3><p>カメラ横からの質問を、わざとらしい誘導尋問にしないための時間です。下のポイントだけ軽く目線を合わせておき、本番はぐっさん自身の自然な言葉で話してもらいます。四角は、確認できたら押して消し込めます（全員の画面に出ます）。</p></aside>
+<div class="ibox"><h3>中盤（Q4〜Q6）の準備</h3><ul class="items">
+<li><input type="checkbox" id="meet-1"><label for="meet-1"><b>手応えを感じた事業支援の実例を1つ</b><span>最近向き合った実例。匿名可。個人事業主・1人経営者も自分事化できるエピソードだとベスト</span><em>Q4で使う</em></label></li>
+<li><input type="checkbox" id="meet-2"><label for="meet-2"><b>「どこから逆算して本当の原因を見抜くか」の思考プロセス</b><span>売上が止まっている事業を見るときの、リアルな考え方を具体的に話してもらう</span><em>Q5・Q6で使う</em></label></li>
+</ul></div>
+<div class="ibox"><h3>後半（Q7〜Q10）で自然に触れてほしい5つの事実<small>サービス名は出さない</small></h3><ul class="items">
+<li><input type="checkbox" id="meet-3"><label for="meet-3"><b>① DMと時間の壁</b><span>「直接教えてほしい・伴走してほしい・個別コーチングしてほしい」と数え切れないDMが届いていたが、現場の仕事があり時間をつくれなかった</span><em>Q7</em></label></li>
+<li><input type="checkbox" id="meet-4"><label for="meet-4"><b>② 仲間と11月の手応え</b><span>運営を支える仲間や、マーケ・AIにめちゃめちゃ強いメンバー（毎回ではないが一緒にサポートしてくれる）と組んで準備し、11月に試しに開いたら大好評だった。「リアルで話してインパクトを起こす」得意な形なら、今の仕事と並行して貢献できる形が見えてきた</span><em>Q7</em></label></li>
+<li><input type="checkbox" id="meet-5"><label for="meet-5"><b>③ 初期メンバー集めと距離感</b><span>まだ正式ローンチではなく、もう少し人数を増やして試す「立ち上げ初期メンバー集め」の段階。一緒に場を育てて最高の環境をつくりたい。立ち上げ期だからこそ、ぐっさんと深く話せる・関われる距離感がある</span><em>Q8</em></label></li>
+<li><input type="checkbox" id="meet-6"><label for="meet-6"><b>④ 1人経営者・個人事業主も大歓迎</b><span>社員がいる経営者はもちろん、個人事業主・ソロプレナー（1人経営者）こそ大歓迎。1人で頑張っている人ほど相談相手がいなくて止まりやすいから力になりたい</span><em>Q9</em></label></li>
+<li><input type="checkbox" id="meet-7"><label for="meet-7"><b>⑤ 未起業者の線引き</b><span>まだ事業をしておらず、これから始めたい方は今回は対象外。ただ「すべての人に可能性がある場」は必ずつくりたいので少し待っていてほしい（心からおすすめできるサービスもあるので、またどこかで紹介できたら、と触れてOK）</span><em>Q9</em></label></li>
+</ul></div>
+<div class="ibox"><h3>公開ライン・実績表記の確認</h3><ul class="items">
+<li><input type="checkbox" id="meet-8"><label for="meet-8"><b>言及NGがないか</b><span>ミズカラ卒業・現在の活動（Good sun等）の関係性で、話してはいけないことがないかを確認</span></label></li>
+<li><input type="checkbox" id="meet-9"><label for="meet-9"><b>編集テロップの表記</b><span>「組織コーチング事業を2年で年間売上2,400万円→7億円へ」「事業推進の支援52社」で合っているか</span></label></li>
+</ul></div>
+</section>
+
+<section class="view" data-view="items" hidden>
+<h2 class="sec first">準備と別撮り</h2>
+<p class="secp">四角は、できたら押して消し込めます（全員の画面に出ます）。</p>
+<div class="ibox"><h3>カメラと音<small>セッティング15分</small></h3><ul class="items">
+<li><input type="checkbox" id="item-1"><label for="item-1"><b>メインカメラ</b><span>正面バストアップ。4K推奨</span></label></li>
+<li><input type="checkbox" id="item-2"><label for="item-2"><b>サブカメラ（任意）</b><span>斜めから</span></label></li>
+<li><input type="checkbox" id="item-3"><label for="item-3"><b>照明</b><span>画角と合わせて確認</span></label></li>
+<li><input type="checkbox" id="item-4"><label for="item-4"><b>ピンマイク</b><span>音出しまで確認</span></label></li>
+</ul></div>
+<div class="ibox"><h3>サムネ用スチール3種<small>収録後 10分</small></h3><ul class="items">
+<li><input type="checkbox" id="extra-1"><label for="extra-1"><b>① 真剣な眼差し</b></label></li>
+<li><input type="checkbox" id="extra-2"><label for="extra-2"><b>② 笑顔で語りかけ</b></label></li>
+<li><input type="checkbox" id="extra-3"><label for="extra-3"><b>③ 熱弁カット</b></label></li>
+</ul></div>
+<div class="ibox"><h3>予備・リテイク・撤収<small>10分</small></h3><ul class="items">
+<li><input type="checkbox" id="extra-4"><label for="extra-4"><b>言い淀みの撮り直し</b><span>念のため押さえたいカットを確認</span></label></li>
+<li><input type="checkbox" id="extra-5"><label for="extra-5"><b>LINE誘導部分の押さえ</b><span>「概要欄の公式LINE」の一言が確実に撮れているか</span></label></li>
+<li><input type="checkbox" id="extra-6"><label for="extra-6"><b>データバックアップ</b><span>撤収の前に</span></label></li>
+</ul></div>
+</section>
+
+<section class="view" data-view="gaiyou" hidden>
+<h2 class="sec first">概要欄・固定コメント文面</h2>
+<p class="secp">公開時のコピペ用です。サービス名やLP調の煽りを排し、本編の「正式ローンチ前の立ち上げ初期メンバー募集」の温度感と揃えています。</p>
+<aside class="note warn"><h3>公開前に差し替える所</h3><p>文中の［公式LINEのURL］は、まだ入っていません。LINE内の導線は撮影後に設計します。</p></aside>
+<div class="copybox"><div class="copybox-h"><h3>概要欄・固定コメント</h3><button type="button" class="cbtn" data-copy="desc">コピー</button></div>
+<pre id="desc">約2年ぶりに、個人のYouTubeチャンネルを再開しました！
+待っていてくださった皆さん、本当にありがとうございます。
+
+動画の後半でも少しお話ししたのですが、これまで「直接事業を見てほしい」「伴走してほしい」というDMや声を本当にたくさんいただいてきました。
+ずっと時間をつくれずお応えできていなかったのですが、頼もしい運営の仲間や、マーケ・AIにめちゃめちゃ強いメンバーたちと少しずつ準備を進め、11月に試しに場を開いてみたところ、想像以上にいい手応えがありました。
+
+まだ名前を出して正式にローンチする段階ではないのですが、もう少しだけ人数を増やして、この場を一緒に育ててくれる「立ち上げ初期メンバー」を募ってみようと思っています。
+立ち上げの今だからこそ、僕ともかなり近い距離感で深く話せる場にしたいなと。
+
+経営者の方はもちろん、個人事業主や1人経営者（ソロプレナー）として1人で事業に向き合い、ここからさらに売上・事業を伸ばしたい方とご一緒できたら嬉しいです。
+（※まだ事業をしておらず、これから始めたい方は今回は対象外になります。ただ、すべての人に可能性がある場も必ずつくりたいと思っているので、もう少し待っていてください！）
+
+「この立ち上げのタイミングに飛び込んでみたい」という方は、下の公式LINEに登録しておいてください。そこからご案内をお送りします！
+
+公式LINEはこちら
+[公式LINEのURL]
+
+これからこのチャンネルでも、事業を伸ばすためのリアルな考え方や、僕自身の挑戦の裏側をどんどん出していきます。
+ぜひチャンネル登録とコメントで応援してもらえると嬉しいです！</pre></div>
+<h2 class="sec">編集テロップの表記</h2>
+<p class="secp">Q4で入れます。目線合わせで、ぐっさんに表記を確認してから使います。</p>
+<ul class="telops">
+<li><b id="telop-1">組織コーチング事業を2年で年間売上2,400万円→7億円へ</b><button type="button" class="cbtn" data-copy="telop-1">コピー</button></li>
+<li><b id="telop-2">事業推進の支援52社</b><button type="button" class="cbtn" data-copy="telop-2">コピー</button></li>
+</ul>
+</section>
+
+</main>
+
+<script>
+(function(){
+var QS=[
+ {n:1,part:"① 冒頭",name:"再開報告",min:3,
+  ask:"約2年ぶりの個人チャンネル再開ですね。現場に集中していたこの2年で何が変わって、今また自分のチャンネルで話そうと思ったんですか？",
+  goals:["2年間現場で磨いてきたこと","宣伝目的ではなく「今、自分の言葉で伝えたい」と思って戻ってきた理由が**冒頭に出る**こと"],
+  memo:"完成動画の冒頭1分で「なぜ今戻ったか」の結論が出るよう、端的に引き出す"},
+ {n:2,part:"② 前半",name:"やりたいこと",min:4.5,
+  ask:"チャンネルを再開してまで、今ぐっさんが一番挑みたいことって何ですか？ その先でどんな人を増やしたいですか？",
+  goals:["サービスの話ではなく、ぐっさん個人の志・見たい景色が**熱量高く**語られること"],
+  memo:"既存ファンの「やっぱり応援したい」に火をつけるパート。しっかり語ってもらう"},
+ {n:3,part:"② 前半",name:"卒業確認",min:1.5,
+  ask:"8月末にミズカラを卒業されたのも、今話してくれた『本当にやりたいこと』に振り切るためだったんですか？",
+  goals:["「うん、そうやね」と**1〜2文で軽く**つながりを回収すること"],
+  memo:"深掘りせずサラッと受け、過去話で流れを止めずにすぐQ4へ進む"},
+ {n:4,part:"③ 中盤",name:"今の現場",min:4,
+  ask:"卒業してからはどんな現場で動いてたんですか？ 最近、事業を見ている中で『自分がやりたいのはこれやな』と手応えを感じた場面ってありますか？",
+  goals:["企業の経営者だけでなく、1人経営者・個人事業主等とも向き合っている近況","支援の手応えが伝わる**リアルな一場面**"],
+  memo:"編集テロップを入れる",telops:["組織コーチング事業を2年で年間売上2,400万円→7億円へ","事業推進の支援52社"]},
+ {n:5,part:"③ 中盤",name:"止まる原因",min:3.5,
+  ask:"いろんな規模の事業を見てきて、みんな一生懸命やってるのに『売上がここで止まってしまう』っていう一番の原因は何なんですか？",
+  goals:["経営者も、1人で頑張る個人事業主も陥る**「止まる共通の壁」**の言語化（手段への迷走・計画倒れ・1人で抱えて客観視できない等）"],
+  memo:"1人で奮闘している層が「まさに自分のことだ」と引き込まれる共感をつくる"},
+ {n:6,part:"③ 中盤",name:"本質ナレッジ",min:5.5,key:"小休憩前の山場",
+  ask:"本人たちは『SNSやらなきゃ』『AI入れなきゃ』って焦ってると思うんですが、ぐっさんはいつもどこを見て『ここが本当の原因や』って見抜くんですか？ どういう順番で整理していくのか気になります",
+  goals:["**初見層が「ぐっさんヤバい」と唸る有益パート**","GOAL→KPI→本質課題→アクションをどう逆算して詰まりを特定し突破させるか、現場の実践知が**具体的に**出ること"],
+  memo:"講義口調ではなく「プロの頭の中の覗き見」として深掘りする"},
+ {n:7,part:"④ 後半",name:"立ち上げ背景",min:4.5,ng:true,
+  ask:"そこまでクリアに整理してもらえるなら、『自分の事業も直接見てほしい』『伴走してほしい』って声もずっと多かったんじゃないですか？ ただ、ぐっさん1人で全部見るのって物理的に難しくないですか？",
+  goals:["数え切れないDMが届いていたが、現場仕事で時間をつくれなかった","運営仲間や**マーケ・AIに強いメンバー（毎回ではないが一緒にサポート）**と準備してきた","**11月に試しに開いたら大好評**で、リアルでインパクトを起こす得意な形なら並行して貢献できる手応えが見えた"],
+  box:{h:"抜けたら補う一言",small:"11月のテスト開催や、マーケ・AI仲間の話が出なかったら",q:"どうやって時間の壁を解決したんですか？",chk:"11月の話と仲間の話が出た"},
+  memo:"サービス名は出さない"},
+ {n:8,part:"④ 後半",name:"初期メンバー",min:3.5,ng:true,
+  ask:"11月に試して手応えがあったんですね！ じゃあ、もう新しいサービスとして正式にスタートするんですか？",
+  goals:["まだ正式ローンチではなく、もう少し人数を増やして試す**「初期メンバー集め」**の段階","お客さんではなく、一緒に場を育てて最高の環境をつくる仲間募集","**立ち上げ初期だからこそ、ぐっさんと深く話せる・関われる近い距離感**があること"],
+  memo:"「モニター」ではなく「立ち上げの初期メンバー」という言葉で統一し、ファーストペンギンを惹きつける"},
+ {n:9,part:"④ 後半",name:"対象と線引き",min:3.5,ng:true,
+  ask:"それ、社員がいる会社の社長じゃないと場違いですか？ 1人でやってる個人事業主の人とか、逆にこれから事業を始めたい人も見ていると思うんですが、どんな人に来てほしいですか？",
+  goals:["経営者はもちろん、**個人事業主・1人経営者（ソロプレナー）こそ大歓迎**（1人ほど相談相手がおらず止まりやすいから力になりたい）","**まだ事業をしていない（これから始めたい）方は今回は対象外**","ただ「すべての人に可能性がある場」は必ずつくるので、少し待っていてほしい（おすすめできるサービスもまたどこかで紹介したい）"],
+  box:{h:"抜けたら補う一言",small:"未起業者への言及が出なかった場合のみ",q:"ちなみにこれから事業を始めたい人は？",chk:"未起業者の線引きが出た"},
+  memo:"補いの一言は、言及が抜けた場合だけ添える"},
+ {n:10,part:"④ 後半",name:"公式LINE案内",min:2,ng:true,
+  ask:"この立ち上げ期の熱量に飛び込みたい！と思った人は、どうすればいいですか？",
+  goals:["「**概要欄（と固定コメント）にある公式LINE**に登録しておいてもらえたら、そこから初期メンバーの案内を送ります」と自然に出ること"],
+  box:{h:"必ず押さえる一言",small:"ここだけは確実に",q:"概要欄の公式LINE",chk:"「概要欄の公式LINE」が出た",plain:true},
+  memo:"別撮りの告知トーンにせず、対話のまま収録。LINE側は撮影後にトークに合わせて設計する"},
+ {n:11,part:"⑤ 終盤",name:"今後のYouTube",min:3,
+  ask:"最後に、今回飛び込む人も、これから事業を始めたい人も含めて、2年ぶりに待っていた視聴者さんへ、これからこのチャンネルでどんな挑戦を見せていくかメッセージをお願いします！",
+  goals:["「このチャンネルでも事業を伸ばすリアルな知見や、新しい挑戦がどう育っていくかの裏側を見せていくので応援してほしい！」という**熱い締め**"],
+  memo:"募集案内で終わらせず、チャンネル登録・コメント・次回視聴へのブーストで気持ちよく締める"}
+];
+var acc=0; QS.forEach(function(p){ acc+=p.min*60; p.cum=acc; p.view=p.n<=6?"zenhan":"kouhan" });
+
+function fmt(s){ s=Math.max(0,Math.round(s)); var m=Math.floor(s/60), r=s%60; return (m<10?"0":"")+m+":"+(r<10?"0":"")+r }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c] }) }
+function rich(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>") }
+function minL(m){ return (m%1?m.toFixed(1):m)+"分" }
+function load(k,d){ try{ var v=JSON.parse(localStorage.getItem(k)||"null"); return v==null?d:v }catch(e){ return d } }
+function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)) }catch(e){} }
+
+/* 質問のカードを並べる */
+["zenhan","kouhan"].forEach(function(v){
+  var ps=QS.filter(function(p){ return p.view===v });
+  document.getElementById("shots-"+v).innerHTML=ps.map(function(p){
+    return '<li class="shot'+(p.key?" is-key":"")+'" id="q-'+p.n+'">'
+    +'<div class="shot-head"><input type="checkbox" id="chk-q-'+p.n+'" aria-label="Q'+p.n+' '+esc(p.name)+' を撮った"><span class="badge">Q'+p.n+'</span><h4>'+esc(p.name)+'<small>'+esc(p.part)+'</small></h4>'
+    +'<span class="tags"><span class="tag len">目標 '+minL(p.min)+'</span><span class="tag cum">累積 '+fmt(p.cum)+'</span>'+(p.key?'<span class="tag key">'+esc(p.key)+'</span>':'')+(p.ng?'<span class="tag ng">サービス名は出さない</span>':'')+'</span></div>'
+    +'<p class="qlabel">カメラ横から聞く言葉</p><p class="how">「'+esc(p.ask)+'」</p>'
+    +(p.box?'<div class="ybox"><p class="ybox-h">'+esc(p.box.h)+'<small>'+esc(p.box.small)+'</small></p><p class="q">「'+esc(p.box.q)+'」</p><label class="askchk"><input type="checkbox" id="ask-q-'+p.n+'"><span>'+esc(p.box.chk)+'</span></label></div>':'')
+    +'<p class="mini" style="margin-bottom:-6px">引き出すOK基準（撮れ高・必須要素）</p><ul class="goals">'+p.goals.map(function(g){ return '<li>'+rich(g)+'</li>' }).join("")+'</ul>'
+    +'<dl class="meta"><div><dt>ディレクション・編集メモ</dt><dd>'+esc(p.memo)+(p.telops?'<br>'+p.telops.map(function(t){ return '<span class="telop">'+esc(t)+'</span>' }).join(""):'')+'</dd></div></dl>'
+    +'</li>';
+  }).join("");
+  document.getElementById("flow-"+v).innerHTML=ps.map(function(p){ return '<a href="#q-'+p.n+'" data-n="'+p.n+'"><b>'+p.n+'</b>'+esc(p.name)+'</a>' }).join("");
+});
+
+/* タブの切り替え */
+var VIEWS=["top","zenhan","kouhan","kouban","mesen","items","gaiyou"], cur=null, pos={};
+var views=document.querySelectorAll(".view"), tabs=document.querySelectorAll(".tab");
+var bar=document.querySelector(".bar");
+function barh(){ document.documentElement.style.setProperty("--barh", bar.offsetHeight+"px") }
+barh(); window.addEventListener("resize",barh);
+if("ResizeObserver" in window) new ResizeObserver(barh).observe(bar);
+function show(v, anchor){
+  if(cur) pos[cur]=window.scrollY;
+  if(cur!==v){
+    views.forEach(function(s){ s.hidden = s.dataset.view!==v });
+    tabs.forEach(function(t){ if(t.dataset.tab===v) t.setAttribute("aria-current","page"); else t.removeAttribute("aria-current") });
+    document.body.dataset.view=v;
+  }
+  var el = anchor && document.getElementById(anchor);
+  if(el) el.scrollIntoView(); else if(cur!==v) window.scrollTo(0, pos[v]||0);
+  cur=v; save("koban-comeback-view", v);
+}
+function go(h){
+  if(VIEWS.indexOf(h)>=0) return show(h);
+  var m=h.match(/^q-(\d+)$/);
+  if(m && Number(m[1])>=1 && Number(m[1])<=QS.length) return show(Number(m[1])<=6?"zenhan":"kouhan", h);
+  var saved=load("koban-comeback-view","top");
+  show(cur || (VIEWS.indexOf(saved)>=0?saved:"top"));
+}
+window.addEventListener("hashchange", function(){ go((location.hash||"").slice(1)) });
+document.addEventListener("click", function(ev){
+  var a=ev.target.closest && ev.target.closest('a[href^="#"]'); if(!a) return;
+  ev.preventDefault(); var h=a.getAttribute("href").slice(1);
+  try{ history.replaceState(null,"","#"+h) }catch(e){ try{ location.hash=h }catch(e2){} }
+  go(h);
+});
+go((location.hash||"").slice(1));
+
+/* 消し込み（共有できるときは全員で共有。できないときはこの端末だけ） */
+var done=load("koban-comeback-done",{}), boxes={}, pending={}, syncEl=document.getElementById("sync"), db=null, readonly=false;
+function state(s){
+  syncEl.dataset.state=s;
+  syncEl.textContent = s==="on" ? "チェックは全員で共有中" : s==="ro" ? "見るだけの権限です。チェックはこの端末だけに残ります" : s==="local" ? "チェックはこの端末だけに保存" : "チェックを読み込み中";
+}
+function counts(){
+  ["zenhan","kouhan"].forEach(function(v){
+    var ps=QS.filter(function(p){ return p.view===v }), n=0;
+    ps.forEach(function(p){ var d=!!done["chk-q-"+p.n]; if(d) n++; var f=document.querySelector('.flow a[data-n="'+p.n+'"]'); if(f) f.classList.toggle("is-done",d) });
+    document.getElementById("count-"+v).textContent="収録済み "+n+" / "+ps.length;
+  });
+  tick();
+}
+function paint(){ for(var id in boxes) boxes[id].checked=!!done[id]; counts() }
+function write(id){
+  if(!db || readonly) return;
+  var st=pending[id]; if(st.busy){ st.again=true; return }
+  st.busy=true; var want=st.want, ref=db.doc("checks/"+id);
+  (want ? ref.set({done:true}) : ref.delete()).then(function(){
+    st.busy=false;
+    if(st.again || st.want!==want){ st.again=false; write(id) } else delete pending[id];
+  }).catch(function(e){
+    st.busy=false;
+    if(e && e.code==="invalid_argument"){ readonly=true; state("ro") }
+  });
+}
+document.querySelectorAll('.shot-head input, .askchk input, .items input').forEach(function(c){
+  boxes[c.id]=c;
+  c.addEventListener("change", function(){
+    if(c.checked) done[c.id]=1; else delete done[c.id];
+    save("koban-comeback-done",done); counts();
+    pending[c.id]=pending[c.id]||{}; pending[c.id].want=c.checked; write(c.id);
+  });
+});
+
+/* 収録タイマー（この端末だけ） */
+var T=load("koban-comeback-timer",{run:false,at:0,acc:0});
+var timerEl=document.getElementById("timer"), clockEl=document.getElementById("clock"), goEl=document.getElementById("tgo"), zeroEl=document.getElementById("tzero"), paceEl=document.getElementById("pace");
+function elapsed(){ return T.acc+(T.run?(Date.now()-T.at)/1000:0) }
+function tick(){
+  var el=elapsed(), target=0, n=0;
+  QS.forEach(function(p){ if(done["chk-q-"+p.n]){ target+=p.min*60; n++ } });
+  clockEl.textContent=fmt(el);
+  timerEl.classList.toggle("run",T.run);
+  goEl.textContent=T.run?"止める":(el>0?"再開":"収録スタート");
+  zeroEl.hidden=T.run||el===0;
+  paceEl.className="pace";
+  if(el===0||n===0){ paceEl.textContent=n?("目安 "+fmt(target)):"" ; return }
+  var d=el-target, a=Math.abs(d);
+  if(a<30) paceEl.textContent="目安 "+fmt(target)+"・ほぼ予定どおり";
+  else if(d>0){ paceEl.classList.add("late"); paceEl.textContent="目安 "+fmt(target)+"・"+fmt(a)+" 押し" }
+  else { paceEl.classList.add("early"); paceEl.textContent="目安 "+fmt(target)+"・"+fmt(a)+" 巻き" }
+}
+goEl.addEventListener("click", function(){ if(T.run){ T.acc=elapsed(); T.run=false } else { T.at=Date.now(); T.run=true } save("koban-comeback-timer",T); tick() });
+zeroEl.addEventListener("click", function(){ T={run:false,at:0,acc:0}; save("koban-comeback-timer",T); tick() });
+setInterval(function(){ if(T.run) tick() },500);
+paint();
+
+(function connect(){
+  if(!window.claude || typeof window.claude.use!=="function"){ state("local"); return }
+  var limit=setTimeout(function(){ if(syncEl.dataset.state==="wait") state("local") },10000);
+  window.claude.use("db").then(function(d){
+    if(!d){ clearTimeout(limit); state("local"); return }
+    db=d;
+    db.collection("checks").onSnapshot(function(snap){
+      var next={};
+      snap.docs.forEach(function(x){ var b=x.data(); if(b && b.done===true && boxes[x.id]) next[x.id]=1 });
+      for(var id in pending){ if(pending[id].want) next[id]=1; else delete next[id] }
+      if(readonly){ for(var k in done) next[k]=1 }
+      done=next; save("koban-comeback-done",done); paint();
+      if(!snap.metadata || !snap.metadata.fromCache){ clearTimeout(limit); if(!readonly) state("on") }
+    }, function(){ clearTimeout(limit); state("local") });
+  }).catch(function(){ clearTimeout(limit); state("local") });
+})();
+
+/* 当日の流れの時刻 */
+var startEl=document.getElementById("startAt");
+function clockAt(base,m){ var t=base+m; return Math.floor(t/60)%24+":"+("0"+t%60).slice(-2) }
+function times(){
+  var v=startEl.value, base=null;
+  if(/^\d\d:\d\d$/.test(v)) base=Number(v.slice(0,2))*60+Number(v.slice(3));
+  document.querySelectorAll(".st").forEach(function(s){
+    var f=Number(s.dataset.from), t=Number(s.dataset.to);
+    s.textContent = base==null ? clockAt(0,f)+"〜"+clockAt(0,t) : clockAt(base,f)+"〜"+clockAt(base,t);
+  });
+}
+startEl.value=load("koban-comeback-start","");
+startEl.addEventListener("change", function(){ save("koban-comeback-start",startEl.value); times() });
+times();
+
+/* コピー */
+document.querySelectorAll(".cbtn").forEach(function(b){
+  b.addEventListener("click", function(){
+    var text=document.getElementById(b.dataset.copy).textContent;
+    function back(){ setTimeout(function(){ b.textContent="コピー" },1800) }
+    try{ navigator.clipboard.writeText(text).then(function(){ b.textContent="コピーしました"; back() }, function(){ b.textContent="文字を選んでコピーしてください"; back() }) }
+    catch(e){ b.textContent="文字を選んでコピーしてください"; back() }
+  });
+});
+})();
+</script>
+</body>
+</html>
